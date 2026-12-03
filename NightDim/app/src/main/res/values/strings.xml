@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NightDim</string>
+    <string name="tile_label">Screen dimmer</string>
+    <string name="a11y_label">NightDim screen dimmer</string>
+    <string name="a11y_description">Draws a dark see-through layer over the screen to make it dimmer than the system minimum. It does not read your screen, record anything, or use the internet.</string>
+</resources>
