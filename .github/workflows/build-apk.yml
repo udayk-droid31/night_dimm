@@ -21,9 +21,24 @@ jobs:
           gradle-version: 8.9
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          echo "=== FILES IN REPO ==="
+          find . -not -path './.git/*' -type f | sort
+          echo "====================="
+          ROOT=""
+          for f in $(find . -name settings.gradle.kts -not -path './.git/*'); do
+            d=$(dirname "$f")
+            if [ -f "$d/app/build.gradle.kts" ]; then ROOT="$d"; break; fi
+          done
+          if [ -z "$ROOT" ]; then
+            echo "ERROR: no folder has settings.gradle.kts next to app/build.gradle.kts"
+            exit 1
+          fi
+          echo "Project folder: $ROOT"
+          cd "$ROOT"
+          gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: NightDim-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/outputs/apk/debug/*.apk'
